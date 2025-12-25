@@ -1,49 +1,47 @@
-import React, { useRef, useMemo } from 'react'
-import { extend, useThree, useFrame, useLoader } from '@react-three/fiber'
+import React, { useRef } from 'react'
+import { useLoader, useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import { Water } from 'three-stdlib'
-
-extend({ Water })
 
 export default function Ocean() {
   const ref = useRef()
-  const gl = useThree((state) => state.gl)
   
-  // Load the water normal map (standard Three.js example texture)
+  // Load the water normal map for ripples
   const waterNormals = useLoader(
     THREE.TextureLoader,
     'https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/water/Water_1_M_Normal.jpg'
   )
+  
+  waterNormals.wrapS = waterNormals.wrapT = THREE.RepeatWrapping
 
-  // Memoize the water configuration
-  const config = useMemo(
-    () => ({
-      textureWidth: 512,
-      textureHeight: 512,
-      waterNormals,
-      sunDirection: new THREE.Vector3(),
-      sunColor: 0xffffff,
-      waterColor: 0x00a8a8, // Rich Teal/Turquoise
-      distortionScale: 3.0,
-      fog: false,
-      format: gl.outputColorSpace === 'srgb' ? THREE.RGBAFormat : THREE.RGBFormat,
-    }),
-    [waterNormals, gl.outputColorSpace]
-  )
-
-  // Animate the water
   useFrame((state, delta) => {
     if (ref.current) {
-      ref.current.material.uniforms.time.value += delta * 0.5
+      // Animate the normal map offset for flow
+      waterNormals.offset.x += delta * 0.02
+      waterNormals.offset.y += delta * 0.01
     }
   })
 
   return (
-    <water
+    <mesh 
       ref={ref}
-      args={[new THREE.PlaneGeometry(1000, 1000), config]}
-      rotation-x={-Math.PI / 2}
-      position={[0, -1, 0]} 
-    />
+      rotation={[-Math.PI / 2, 0, 0]} 
+      position={[0, -1, 0]}
+    >
+      <planeGeometry args={[1000, 1000]} />
+      <meshPhysicalMaterial
+        color="#20b2aa" // Light Sea Green / Emerald tint
+        transmission={1} 
+        opacity={1}
+        roughness={0.02} 
+        metalness={0.1}
+        reflectivity={1}
+        ior={1.33} 
+        thickness={10} 
+        attenuationColor="#003311" // Deep dark green absorption
+        attenuationDistance={25} 
+        normalMap={waterNormals}
+        normalScale={new THREE.Vector2(0.3, 0.3)} 
+      />
+    </mesh>
   )
 }
