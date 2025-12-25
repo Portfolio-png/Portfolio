@@ -33,6 +33,29 @@ const Stat = ({ name, value }) => (
 )
 
 export default function Overlay() {
+  const [activeIndex, setActiveIndex] = React.useState(0)
+  const isScrolling = React.useRef(false)
+
+  React.useEffect(() => {
+    const handleScroll = (e) => {
+      if (isScrolling.current) return
+      
+      if (e.deltaY > 0) {
+        // Scroll Down
+        setActiveIndex(prev => (prev < 2 ? prev + 1 : prev))
+      } else {
+        // Scroll Up
+        setActiveIndex(prev => (prev > 0 ? prev - 1 : prev))
+      }
+
+      isScrolling.current = true
+      setTimeout(() => { isScrolling.current = false }, 500) // Debounce
+    }
+
+    window.addEventListener('wheel', handleScroll)
+    return () => window.removeEventListener('wheel', handleScroll)
+  }, [])
+
   return (
     <div className="overlay">
       
@@ -44,18 +67,32 @@ export default function Overlay() {
 
       {/* Center Left: The Menu */}
       <div className="menu">
-        <div className="menu-item active">
+        <div 
+          className={`menu-item ${activeIndex === 0 ? 'active' : ''}`}
+          onClick={() => setActiveIndex(0)}
+        >
           <span className="label">01 // IDENTITY</span>
           <div className="content">The Polymath</div>
-          <Polymath />
+          {activeIndex === 0 && <Polymath />}
         </div>
         
-        <div className="menu-item">
+        <div 
+          className={`menu-item ${activeIndex === 1 ? 'active' : ''}`}
+          onClick={() => setActiveIndex(1)}
+        >
           <span className="label">I Enrich my soul with</span>
           <div className="content">Architecture</div>
+          {activeIndex === 1 && (
+            <div className="description" style={{ marginTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '1rem' }}>
+              "We shape our buildings; thereafter they shape us."
+            </div>
+          )}
         </div>
 
-        <div className="menu-item">
+        <div 
+          className={`menu-item ${activeIndex === 2 ? 'active' : ''}`}
+          onClick={() => setActiveIndex(2)}
+        >
           <span className="label">03 // SIGNAL</span>
           <div className="content">
             <a href="https://www.linkedin.com/in/rutuparn-kulkarni/" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'none', display: 'block', marginBottom: '4px' }}>
