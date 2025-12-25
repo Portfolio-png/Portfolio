@@ -1,0 +1,52 @@
+Rutuparn Kulkarni
+Github
+Mumbai, Maharashtra, India
++91-7499-271817 
+avedant34@gmail.com 
+linkedin - https://www.linkedin.com/in/rutuparn-kulkarni/
+github - https://github.com/RUTUPARNk
+Summary:
+Software Engineer with a strong foundation in Computer Science Engineering, specializing in Agentic AI architectures,
+MLOps, and distributed systems. Experienced in designing state-aware, deterministic LLM systems and enterprise-grade
+full-stack platforms. Known for architecting reliable, scalable solutions that combine rigorous system governance with
+production-ready infrastructure.
+Technical Skills:
+Programming: Python, Go, Rust
+AI / ML: Agentic AI, LLM Systems, NLP, Multi-Modal Systems, TensorFlow
+Architecture / MLOps: Distributed Systems, Orchestration, MLOps, Build-State Authority (BSA), Git, Docker
+Infrastructure & Observability: AWS, CI/CD, Redis, Event-Driven Architecture, Logging, Metrics, Alerting
+Experience
+Freelance Software Engineer — MLOps — Agentic AI
+Self-directed
+Ongoing
+• Architected LLM-driven, multi-agent software systems designed for continuous evolution (dx → dy) with strong
+guarantees around semantic consistency and state integrity.
+• Designed the Build-State Authority (BSA), a deterministic governance layer isolating LLM inference from canonical
+system state, eliminating hallucinations in generated code.
+• Built semantic governance pipelines with ephemeral agent swarms, intent validation, and layered fallback protocols for
+high-throughput, reliable delivery.
+• Implemented resilience mechanisms including SLO-driven auto-repair, multi-LLM consensus, and provisional commits to
+prevent human review bottlenecks.
+• Developed LLM-native tooling interfaces in Python (TensorFlow embeddings) to query version-locked system state
+efficiently.
+Projects
+Enterprise Valuation Platform– Full-Stack FinTech SaaS | Lead Full-Stack Engineer
+Jun 2025– Present
+• Led end-to-end development of an enterprise-grade financial valuation platform using Python (FastAPI) and React,
+implementing DCF, Comparable Analysis, LBO, FCFF/FCFE models.
+• Built scalable backend services with real-time scenario and sensitivity analysis, reducing valuation turnaround from days
+to minutes.
+• Implemented enterprise security and deployment including SSO (OAuth2/Okta/Azure AD), RBAC, audit logging,
+Dockerized infrastructure, and AWS-based CI/CD pipelines.
+Branch / BSA– Distributed LLM Agent Orchestration Framework | Open-source
+Research-backed
+• Designed a distributed, multi-agent LLM orchestration framework enabling task decomposition, semantic routing,
+self-correction, and coordinated multi-node execution.
+• Implemented embeddings-based governance and observability (Semantic Governor, MRIS pipeline, metrics, logging) with
+event sourcing via Redis/Webhooks and production alerting.
+• Enabled fault-tolerant, self-healing agent workflows using shadow-run validation, reconciliation loops, and cross-agent
+repair mechanisms; published as a research-backed open-source system.
+Education
+Atharva College of Engineering
+Bachelor of Technology (B.Tech)– Computer Software Engineering
+2021– 2025

@@ -1,9 +1,15 @@
-import React, { useMemo, useRef } from 'react'
+import React, { useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Environment, Sky, SoftShadows } from "@react-three/drei";
 import { EffectComposer, Bloom, Vignette, HueSaturation, BrightnessContrast, TiltShift2, Noise } from "@react-three/postprocessing";
 import * as THREE from 'three'
 import Ocean from "./components/Ocean";
+import Sakura from "./components/Sakura";
+import Lanterns from "./components/Lanterns";
+import Stones from "./components/Stones";
+import Seaweed from "./components/Seaweed";
+import ScrollOverlay from "./components/ScrollOverlay";
+import { resumeData } from "./data/resume";
 
 function CausticsProjection() {
   const lightRef = useRef()
@@ -38,7 +44,7 @@ function CausticsProjection() {
     return tex
   }, [])
 
-  useFrame((state, delta) => {
+  useFrame((state) => {
       if (lightRef.current) {
           // Subtle rotation of the light to animate ripples? 
           // Or just rotate the texture if we could (can't easily rotate spotlight map)
@@ -62,62 +68,64 @@ function CausticsProjection() {
   )
 }
 
-// Physics removed
-
-import Sakura from "./components/Sakura";
-import Lanterns from "./components/Lanterns";
-import Stones from "./components/Stones";
-import Seaweed from "./components/Seaweed";
-
-// ... Caustics ...
-
 export default function Scene() {
+  const [activeSection, setActiveSection] = useState(null);
+
   return (
+    <>
     <Canvas
-      camera={{ position: [0, 10, 0], fov: 35 }} // Strictly Top-Down, narrower FOV for painting look
+      camera={{ position: [0, 15, 20], fov: 45 }} 
       style={{ background: "#000" }}
     >
-      <SoftShadows size={35} samples={16} focus={0.5} />
-      
-      <OrbitControls 
-        makeDefault 
-        minPolarAngle={0} 
-        maxPolarAngle={Math.PI / 2} // Restrict to top-down-ish
-      />
+        <SoftShadows size={35} samples={16} focus={0.5} />
+        
+        <OrbitControls 
+            makeDefault 
+            minPolarAngle={0} 
+            maxPolarAngle={Math.PI / 2}
+        />
 
-      {/* Lighting */}
-      <ambientLight intensity={0.5} /> 
-      <directionalLight position={[10, 20, 10]} intensity={1.5} castShadow />
-      <directionalLight position={[-10, 10, -5]} intensity={0.5} color="#ffd0d0" />
-      
-      <Sky sunPosition={[100, 20, 100]} turbidity={0.2} rayleigh={0.1} />
-      <Environment preset="city" blur={1} /> 
+        {/* Lighting */}
+        <ambientLight intensity={0.5} /> 
+        <directionalLight position={[10, 20, 10]} intensity={1.5} castShadow />
+        <directionalLight position={[-10, 10, -5]} intensity={0.5} color="#ffd0d0" />
+        
+        <Sky sunPosition={[100, 20, 100]} turbidity={0.2} rayleigh={0.1} />
+        <Environment preset="city" blur={1} /> 
 
-      {/* UNDERWATER */}
-      <group position={[0, -3, 0]}>
-         <Stones />
-         <Seaweed />
-      </group>
+        {/* UNDERWATER */}
+        <group position={[0, -3, 0]}>
+            <Stones />
+            <Seaweed />
+        </group>
 
-      {/* WATER SURFACE */}
-      <CausticsProjection />
-      <Ocean />
+        {/* WATER SURFACE */}
+        <CausticsProjection />
+        <Ocean />
 
-      {/* SCENE ELEMENTS */}
-      <Sakura /> 
-      <Lanterns />
-      
-      {/* Post Processing */}
-      <EffectComposer disableNormalPass>
-        <Bloom luminanceThreshold={1} mipmapBlur intensity={1.2} radius={0.6} />
-        <HueSaturation saturation={0.5} hue={0} />
-        <BrightnessContrast brightness={0.02} contrast={0.2} />
-        <Vignette eskil={false} offset={0.1} darkness={0.5} />
-        <TiltShift2 blur={0.2} /> {/* Miniature effect */}
-        <Noise opacity={0.02} />
-      </EffectComposer>
-      
-    </Canvas>
+        {/* SCENE ELEMENTS */}
+        <Sakura /> 
+        <Lanterns onOpenSection={setActiveSection} />
+        
+        {/* Post Processing */}
+        <EffectComposer disableNormalPass>
+            <Bloom luminanceThreshold={1} mipmapBlur intensity={1.2} radius={0.6} />
+            <HueSaturation saturation={0.5} hue={0} />
+            <BrightnessContrast brightness={0.02} contrast={0.2} />
+            <Vignette eskil={false} offset={0.1} darkness={0.5} />
+            <TiltShift2 blur={0.2} /> 
+            <Noise opacity={0.02} />
+        </EffectComposer>
+        
+        </Canvas>
+
+        {/* UI OVERLAY */}
+        <ScrollOverlay 
+            section={activeSection} 
+            data={resumeData} 
+            onClose={() => setActiveSection(null)} 
+        />
+    </>
   );
 }
 

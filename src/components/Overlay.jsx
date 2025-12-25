@@ -51,13 +51,20 @@ export default function Overlay() {
         </div>
         
         <div className="menu-item">
-          <span className="label">02 // ARCHIVE</span>
-          <div className="content">Selected Projects</div>
+          <span className="label">I Enrich my soul with</span>
+          <div className="content">Architecture</div>
         </div>
 
         <div className="menu-item">
           <span className="label">03 // SIGNAL</span>
-          <div className="content">Contact</div>
+          <div className="content">
+            <a href="https://www.linkedin.com/in/rutuparn-kulkarni/" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'none', display: 'block', marginBottom: '4px' }}>
+              LinkedIn ↗
+            </a>
+            <a href="https://github.com/RUTUPARNk" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'none', display: 'block' }}>
+              GitHub ↗
+            </a>
+          </div>
         </div>
       </div>
 

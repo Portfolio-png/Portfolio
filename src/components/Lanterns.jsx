@@ -1,17 +1,17 @@
-import React, { useMemo, useRef } from 'react'
+import React, { useMemo, useRef, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Instances, Instance, Float } from '@react-three/drei'
+import { Instances, Instance, Float, Text } from '@react-three/drei'
 import * as THREE from 'three'
 
-function Lantern() {
+function Lantern({ color = "#ffaa00" }) {
     return (
         <group>
              {/* Paper Body */}
              <mesh>
                  <boxGeometry args={[0.3, 0.4, 0.3]} />
                  <meshStandardMaterial 
-                    color="#ffaa00" 
-                    emissive="#ff5500" 
+                    color={color} 
+                    emissive={color} 
                     emissiveIntensity={2} 
                     toneMapped={false} 
                     roughness={1}
@@ -80,32 +80,164 @@ function Fireflies() {
     )
 }
 
-export default function Lanterns() {
-  const lanterns = useMemo(() => {
-      return Array.from({ length: 15 }).map((_, i) => ({
-          position: [
-              (Math.random() - 0.5) * 20,
-              -0.1, // Floating on water
-              (Math.random() - 0.5) * 20
-          ],
-          rotation: [0, Math.random() * Math.PI, 0]
-      }))
-  }, [])
+function TopicLantern({ position, label, onClick, color }) {
+    const [hovered, setHover] = useState(false)
+    
+    return (
+        <Float speed={2} rotationIntensity={0.5} floatIntensity={1}>
+            <group 
+                position={position} 
+                onClick={(e) => { e.stopPropagation(); onClick() }}
+                onPointerOver={() => setHover(true)}
+                onPointerOut={() => setHover(false)}
+                scale={hovered ? 1.2 : 1}
+            >
+                <Lantern color={color} />
+                <pointLight distance={3} intensity={3} color={color} decay={2} />
+                
+                {/* Floating Label */}
+                <Text
+                    position={[0, 0.8, 0]}
+                    fontSize={hovered ? 0.4 : 0.3}
+                    color="white"
+                    anchorX="center"
+                    anchorY="middle"
+                    outlineWidth={0.02}
+                    outlineColor="#000"
+                >
+                    {label}
+                </Text>
+            </group>
+        </Float>
+    )
+}
+
+const o = new THREE.Object3D()
+const c = new THREE.Color()
+
+function AmbientLanterns({ radius = 12 }) {
+    const meshRef = useRef()
+    const count = 200 // Total budget for outlines
+
+    useMemo(() => {
+        // Pre-calculate positions logic similar to before but for InstancedMesh
+        // We can't easily toggle state per instance, so these are static decorative lanterns.
+    }, [])
+
+    useFrame((state) => {
+        if (!meshRef.current) return
+        const time = state.clock.elapsedTime
+        
+        // 1. Outer Circle Setup
+        const outerCount = 120
+        let idx = 0
+        
+        for(let i=0; i<outerCount; i++) {
+            const theta = (i / outerCount) * Math.PI * 2
+            const x = Math.cos(theta) * radius
+            const z = Math.sin(theta) * radius
+            const isWarm = x > 0
+            
+            o.position.set(x, -0.1 + Math.sin(time + x)*0.05, z) // Floating wave
+            o.rotation.set(0, Math.sin(time * 0.5 + i), 0)
+            o.updateMatrix()
+            
+            meshRef.current.setMatrixAt(idx, o.matrix)
+            meshRef.current.setColorAt(idx, c.set(isWarm ? "#ff3030" : "#f1eee9"))
+            idx++
+        }
+
+        // 2. Inner S-Curve Setup
+        const arcCount = 40
+        const rInner = radius / 2
+        
+        // Top Arc
+        for(let i=0; i<=arcCount; i++) {
+            const theta = Math.PI/2 + (i/arcCount) * Math.PI 
+            const x = Math.cos(theta) * rInner
+            const z = -rInner + Math.sin(theta) * rInner
+            
+            o.position.set(x, -0.1 + Math.sin(time + z)*0.05, z)
+            o.rotation.set(0, time*0.2 + i, 0)
+            o.updateMatrix()
+            
+            meshRef.current.setMatrixAt(idx, o.matrix)
+            meshRef.current.setColorAt(idx, c.set("#ff3030"))
+            idx++
+        }
+        
+        // Bottom Arc
+        for(let i=0; i<=arcCount; i++) {
+            const theta = -Math.PI/2 + (i/arcCount) * Math.PI 
+            const x = Math.cos(theta) * rInner
+            const z = rInner + Math.sin(theta) * rInner
+
+            o.position.set(x, -0.1 + Math.sin(time + z)*0.05, z)
+            o.rotation.set(0, time*0.2 + i, 0)
+            o.updateMatrix()
+            
+            meshRef.current.setMatrixAt(idx, o.matrix)
+            meshRef.current.setColorAt(idx, c.set("#f1eee9"))
+            idx++
+        }
+
+        meshRef.current.instanceMatrix.needsUpdate = true
+        if (meshRef.current.instanceColor) meshRef.current.instanceColor.needsUpdate = true
+    })
+
+    return (
+        <instancedMesh ref={meshRef} args={[null, null, 250]}>
+            <boxGeometry args={[0.3, 0.4, 0.3]} />
+            <meshStandardMaterial 
+                toneMapped={false} 
+                emissiveIntensity={2} 
+            />
+        </instancedMesh>
+    )
+}
+
+export default function Lanterns({ onOpenSection }) {
+  const radius = 12
+  
+  // Specific Locations based on alignment
+  const TOP_EYE = [0, 0.5, -radius/2]
+  const BOT_EYE = [0, 0.5, radius/2]
+  const SKILLS_POS = [6, 2, 0] // Moved out of trunk to the right side
 
   return (
     <group>
-        {/* Floating Lanterns */}
-        {lanterns.map((l, i) => (
-            <Float key={i} speed={2} rotationIntensity={0.5} floatIntensity={0.5}>
-                <group position={l.position} rotation={l.rotation}>
-                    <Lantern />
-                    {/* Light for lantern */}
-                    <pointLight distance={3} intensity={2} color="#ffaa00" decay={2} />
-                </group>
-            </Float>
-        ))}
+        {/* Optimized Ambient Lanterns (No individual lights) */}
+        <AmbientLanterns radius={radius} />
+
+        {/* Interactive Eyes (Keep Lights for these) */}
+        <TopicLantern 
+            position={TOP_EYE} 
+            label="Projects" 
+            color="#f1eee9" 
+            onClick={() => onOpenSection("Projects")} 
+        />
         
-        {/* Magical Fireflies */}
+        <TopicLantern 
+            position={BOT_EYE} 
+            label="Experience" 
+            color="#ff3030" 
+            onClick={() => onOpenSection("Experience")} 
+        />
+        
+        <TopicLantern 
+            position={SKILLS_POS} 
+            label="Skills" 
+            color="#ccff00" 
+            onClick={() => onOpenSection("Technical Skills")} 
+        />
+        
+        <TopicLantern 
+            position={[-6, 2, 0]} 
+            label="Arch" 
+            color="#9d00ff" 
+            onClick={() => onOpenSection("Architecture")} 
+        />
+        
         <Fireflies />
     </group>
   )
