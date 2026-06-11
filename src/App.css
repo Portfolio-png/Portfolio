@@ -1,42 +1,101 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+/* ---- background photo ---- */
+/* blurred copy fills the screen behind the real photo */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    url('/background.jpeg') center / cover no-repeat,
+    linear-gradient(160deg, #a8743f 0%, #7c5530 45%, #3d2c1c 100%);
+  filter: blur(28px) brightness(0.75) saturate(1.1);
+  transform: scale(1.12); /* hides the blur's soft edges */
+}
+
+/* the photo itself, undistorted at its natural aspect ratio */
+.bg-photo {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: url('/background.jpeg') center / contain no-repeat;
+}
+
+.bg-dim {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(10, 8, 6, 1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.bg-dim.dimmed {
+  opacity: 0.45;
+}
+
+/* ---- scrollable area (drives the reveal) ---- */
+.scroll-space {
+  height: 120vh;
+}
+
+/* ---- hero ---- */
+.hero {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: clamp(28px, 6vh, 64px) 24px 0;
   text-align: center;
+  z-index: 1;
+  transition: opacity 0.45s ease, transform 0.55s ease;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.hero-hidden {
+  opacity: 0;
+  transform: translateY(-40px);
+  pointer-events: none;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.hero h1 {
+  font-family: 'STIX Two Text', 'Times New Roman', Times, serif;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.55);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.hero p {
+  font-family: 'STIX Two Text', 'Times New Roman', Times, serif;
+  font-style: italic;
+  margin-top: 10px;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
 }
 
-.card {
-  padding: 2em;
+.scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.7);
+  animation: float 2.2s ease-in-out infinite;
 }
 
-.read-the-docs {
-  color: #888;
+.scroll-hint-arrow {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
 }

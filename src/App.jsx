@@ -1,14 +1,61 @@
-import Scene from './Scene'
-import Overlay from './components/Overlay'
-import './index.css'
+import { useEffect, useRef, useState } from 'react'
+import Lenis from 'lenis'
+import GlassPanel from './components/GlassPanel.jsx'
+import Dock from './components/Dock.jsx'
+import './App.css'
 
-function App() {
+export default function App() {
+  const [revealed, setRevealed] = useState(false)
+  const [activeTab, setActiveTab] = useState('Experience')
+  const lenisRef = useRef(null)
+
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.2,
+      smoothWheel: true,
+      autoRaf: true,
+    })
+    lenisRef.current = lenis
+    lenis.on('scroll', ({ scroll }) => {
+      setRevealed(scroll > 60)
+    })
+    return () => {
+      lenis.destroy()
+      lenisRef.current = null
+    }
+  }, [])
+
+  const handleSelect = (id) => {
+    setActiveTab(id)
+    if (!revealed) {
+      lenisRef.current?.scrollTo(window.innerHeight * 0.5)
+    }
+  }
+
   return (
-    <div style={{ width: '100vw', height: '100vh', position: 'relative' }}>
-      <Overlay />
-      <Scene />
-    </div>
+    <>
+      <div className="bg" />
+      <div className="bg-photo" />
+      <div className={`bg-dim ${revealed ? 'dimmed' : ''}`} />
+
+      <header className={`hero ${revealed ? 'hero-hidden' : ''}`}>
+        <h1>Rutuparn Puranik</h1>
+        <p>Software Engineer — Agentic AI · MLOps · Distributed Systems</p>
+        <div className="scroll-hint">
+          <span>scroll</span>
+          <div className="scroll-hint-arrow">⌄</div>
+        </div>
+      </header>
+
+      <div className="scroll-space" />
+
+      <GlassPanel
+        visible={revealed}
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+      />
+
+      <Dock visible={revealed} activeTab={activeTab} onSelect={handleSelect} />
+    </>
   )
 }
-
-export default App
