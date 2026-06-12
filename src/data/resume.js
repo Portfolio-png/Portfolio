@@ -41,6 +41,7 @@ export const resumeData = {
             {
                 name: "Enterprise Valuation Platform",
                 desc: "Full-Stack FinTech SaaS | Lead Full-Stack Engineer",
+                period: "Jun 2025 – Present",
                 points: [
                     "Led end-to-end development of an enterprise-grade financial valuation platform using Python (FastAPI) and React.",
                     "Implemented DCF, Comparable Analysis, LBO, and FCFF/FCFE models.",
@@ -62,6 +63,7 @@ export const resumeData = {
             {
                 name: "Branch / BSA",
                 desc: "Distributed LLM Agent Orchestration Framework | Open Source",
+                period: "Research-backed · Ongoing",
                 points: [
                     "Designed a distributed, multi-agent LLM orchestration framework enabling task decomposition and semantic routing.",
                     "Implemented embeddings-based governance (Semantic Governor) with event sourcing via Redis/Webhooks.",

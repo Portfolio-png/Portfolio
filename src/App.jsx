@@ -35,11 +35,17 @@ export default function App() {
   return (
     <>
       <div className="bg" />
-      <div className="bg-photo" />
       <div className={`bg-dim ${revealed ? 'dimmed' : ''}`} />
 
       <header className={`hero ${revealed ? 'hero-hidden' : ''}`}>
-        <h1>Rutuparn Puranik</h1>
+        <div className="masthead">
+          <h1>Rutuparn</h1>
+          <span className="masthead-sub" aria-label="Puranik">
+            {'Puranik'.split('').map((ch, i) => (
+              <span key={i}>{ch}</span>
+            ))}
+          </span>
+        </div>
         <p>Software Engineer — Agentic AI · MLOps · Distributed Systems</p>
         <div className="scroll-hint">
           <span>scroll</span>

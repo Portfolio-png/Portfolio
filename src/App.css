@@ -1,22 +1,12 @@
 /* ---- background photo ---- */
-/* blurred copy fills the screen behind the real photo */
+/* cover + center: wide monitors see the middle of the image, no stretching */
 .bg {
   position: fixed;
   inset: 0;
-  z-index: -3;
-  background:
-    url('/background.jpeg') center / cover no-repeat,
-    linear-gradient(160deg, #a8743f 0%, #7c5530 45%, #3d2c1c 100%);
-  filter: blur(28px) brightness(0.75) saturate(1.1);
-  transform: scale(1.12); /* hides the blur's soft edges */
-}
-
-/* the photo itself, undistorted at its natural aspect ratio */
-.bg-photo {
-  position: fixed;
-  inset: 0;
   z-index: -2;
-  background: url('/background.jpeg') center / contain no-repeat;
+  background:
+    url('/background.jpeg') center center / cover no-repeat,
+    linear-gradient(160deg, #a8743f 0%, #7c5530 45%, #3d2c1c 100%);
 }
 
 .bg-dim {
@@ -46,10 +36,18 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: clamp(28px, 6vh, 64px) 24px 0;
+  padding: 0 0 0;
   text-align: center;
   z-index: 1;
   transition: opacity 0.45s ease, transform 0.55s ease;
+}
+
+/* magazine masthead: huge serif on top, spread-out word matching its width below */
+.masthead {
+  position: relative;
+  width: fit-content;
+  margin: -1.5vw auto 0; /* caps bleed slightly off the top edge, like the cover */
+  line-height: 0.9;
 }
 
 .hero-hidden {
@@ -60,19 +58,45 @@
 
 .hero h1 {
   font-family: 'STIX Two Text', 'Times New Roman', Times, serif;
-  font-size: clamp(2.4rem, 6vw, 4.5rem);
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.55);
+  font-size: 16.5vw;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  color: #fff;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* the small word below, letters spread to span exactly the name's width */
+.masthead-sub {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 1vw;
+  padding: 0 0.5vw; /* tucks the end letters in line with the caps' edges */
+  font-size: clamp(0.8rem, 2.2vw, 1.8rem);
+  font-family: 'STIX Two Text', 'Times New Roman', Times, serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* desktop: slightly larger sub-word */
+@media (min-width: 1024px) {
+  .masthead-sub {
+    font-size: calc(clamp(0.8rem, 2.2vw, 1.8rem) + 2px);
+  }
 }
 
 .hero p {
   font-family: 'STIX Two Text', 'Times New Roman', Times, serif;
-  font-style: italic;
-  margin-top: 10px;
-  font-size: clamp(1rem, 2vw, 1.35rem);
+  margin-top: 2.5vw;
+  font-size: clamp(0.7rem, 1.15vw, 1rem);
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.88);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
 }
 
