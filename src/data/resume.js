@@ -17,7 +17,7 @@ export const resumeData = {
             {
                 role: "Lead Full-Stack Engineer",
                 company: "Enterprise Valuation Platform",
-                period: "Jun 2025 – Present",
+                period: "Jun 2025 – Jul 2025",
                 points: [
                     "Led end-to-end development of an enterprise-grade financial valuation platform (FastAPI, React).",
                     "Built scalable backend services with real-time scenario and sensitivity analysis.",
@@ -39,9 +39,20 @@ export const resumeData = {
         title: "Selected Projects",
         items: [
             {
+                name: "Paper",
+                desc: "Cross-Platform ERP Dashboard | Sole Engineer — Flutter & Node.js",
+                period: "Jul 2025 – Jun 2026",
+                points: [
+                    "Solely designed, built, and shipped an ERP-style business dashboard in Flutter targeting web, Windows desktop, and mobile, using a feature-first architecture with Provider state management and a shared AppShell with sidebar-driven content switching.",
+                    "Developed modules for inventory, invoicing, production pipelines, dashboards, and reports on top of a reusable core widget system (cards, stat tiles, filter bars, empty states).",
+                    "Engineered a Node.js + SQLite backend with JWT authentication, production env-gating, login rate-limiting and lockout, session revocation, and audit retention for auth events.",
+                    "Deployed to AWS EC2 and Railway with PM2 process management, persistent-volume SQLite, health and smoke checks, backup/restore tooling, and scheduled security cleanup jobs."
+                ]
+            },
+            {
                 name: "Enterprise Valuation Platform",
                 desc: "Full-Stack FinTech SaaS | Lead Full-Stack Engineer",
-                period: "Jun 2025 – Present",
+                period: "Jun 2025 – Jul 2025",
                 points: [
                     "Led end-to-end development of an enterprise-grade financial valuation platform using Python (FastAPI) and React.",
                     "Implemented DCF, Comparable Analysis, LBO, and FCFF/FCFE models.",
