@@ -1,0 +1,157 @@
+/* Samsung-style edge panel: a notch on the right that opens a flyout */
+
+.edge-handle {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  z-index: 30;
+  width: 15px;
+  height: 84px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-right: none;
+  border-radius: 11px 0 0 11px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: -6px 0 24px rgba(0, 0, 0, 0.35),
+    inset 1px 0 0 rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transition: width 0.2s ease, right 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.2s ease;
+}
+
+.edge-handle:hover {
+  width: 21px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.edge-handle-grip {
+  width: 4px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(255, 220, 160, 0.9);
+}
+
+/* when open, the handle rides the panel's left edge */
+.edge-handle-open {
+  right: 340px;
+}
+
+.edge-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  background: transparent;
+}
+
+.edge-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 340px;
+  z-index: 28;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 20px 22px;
+  background: rgba(20, 16, 12, 0.55);
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: -24px 0 60px rgba(0, 0, 0, 0.5),
+    inset 1px 0 0 rgba(255, 255, 255, 0.18);
+  transform: translateX(100%);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edge-panel-open {
+  transform: translateX(0);
+}
+
+.edge-head h3 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.edge-head p {
+  margin-top: 5px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.edge-list {
+  margin-top: 20px;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+.edge-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  padding: 13px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+}
+
+.edge-card:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 220, 160, 0.5);
+  transform: translateX(-3px);
+}
+
+.edge-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.edge-card-name {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.edge-card-arrow {
+  color: rgba(255, 220, 160, 0.9);
+  font-size: 13px;
+}
+
+.edge-card-tag {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 220, 160, 0.9);
+}
+
+.edge-card-note {
+  margin-top: 7px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+@media (max-width: 480px) {
+  .edge-panel {
+    width: 86vw;
+  }
+  .edge-handle-open {
+    right: 86vw;
+  }
+}

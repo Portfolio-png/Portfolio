@@ -83,6 +83,31 @@ export const resumeData = {
             }
         ]
     },
+    "Open Source": {
+        title: "Open Source",
+        items: [
+            {
+                name: "DeepFace — Merged Contribution",
+                desc: "Robustness fix to a major face-recognition library | serengil/deepface",
+                link: "https://github.com/serengil/deepface/pull/1484",
+                points: [
+                    "Contributed a robustness fix to DeepFace, a widely-used open-source Python face-recognition library — reviewed and merged upstream as PR #1484.",
+                    "Added facial-landmark sanitization in the core face-extraction path: validated eye/nose/mouth coordinates against image bounds and discarded invalid off-image points.",
+                    "Delivered with unit and end-to-end tests covering the new behaviour."
+                ]
+            },
+            {
+                name: "Mozilla Firefox Accounts — Contribution",
+                desc: "Localization fix for Mozilla's identity platform | mozilla/fxa",
+                link: "https://github.com/mozilla/fxa/issues/18859",
+                points: [
+                    "Worked inside Mozilla's Firefox Accounts monorepo — the identity and login platform behind Firefox, sync, and subscriptions, a 35,000-commit production codebase — to address issue #18859.",
+                    "Corrected connected-device city/country names that displayed in the wrong language: made the location formatter locale-agnostic and used Intl.DisplayNames so each user sees their location in their own language.",
+                    "Added test coverage across the geolocation, account-model, and shared formatter modules and polished the change to the project's review standards."
+                ]
+            }
+        ]
+    },
     "Architecture": {
         title: "System Architecture",
         items: [
@@ -107,3 +132,56 @@ export const resumeData = {
         ]
     }
 }
+
+// Incubator — iconic side projects with real future potential, separate from the
+// main showcased work. Surfaced in the slide-out edge panel.
+export const futureProjects = [
+    {
+        name: "MAPE Research OS",
+        tag: "Second brain",
+        note: "Your notes as a living physics-graph of ideas, plus an AI that reasons in your own style. Could become a real tool for researchers and thinkers.",
+        link: "https://github.com/RUTUPARNk/My_attempt_at_brain",
+    },
+    {
+        name: "Derived Intelligence",
+        tag: "Contradiction geometry",
+        note: "Maps claims into a space where contradictions show up as measurable distance — not metaphor. A genuinely novel reasoning and analysis tool.",
+        link: "https://github.com/RUTUPARNk/solar",
+    },
+    {
+        name: "AMKGC",
+        tag: "Visual LLM orchestration",
+        note: "Build AI workflows as a canvas of connected thinking-nodes, with conflict and hallucination checks. Room to grow into a visual agent-builder.",
+        link: "https://github.com/RUTUPARNk/AMKGC",
+    },
+    {
+        name: "Circle",
+        tag: "Relationship graph",
+        note: "Map the people in your life as a living, explorable network. A personal-CRM / social product waiting to happen.",
+        link: "https://github.com/RUTUPARNk/Circle",
+    },
+    {
+        name: "Psychometric AI",
+        tag: "Personality-adaptive chat",
+        note: "An AI companion that reads your personality and adapts to talk like a version of you. The consumer face of the model-your-mind work.",
+        link: "https://github.com/RUTUPARNk/psychometric",
+    },
+    {
+        name: "Workers",
+        tag: "AI-camera factory analytics",
+        note: "Turn CCTV into live productivity metrics — who's working, where the bottlenecks are. Real industrial demand behind it.",
+        link: "https://github.com/RUTUPARNk/workers",
+    },
+    {
+        name: "deepBuffer",
+        tag: "High-throughput pipeline",
+        note: "GIL-bypassing parallel data processing in Python with live telemetry. Could be hardened into a real performance library.",
+        link: "https://github.com/RUTUPARNk/deepBuffer",
+    },
+    {
+        name: "Continuum",
+        tag: "Multi-arch telemetry",
+        note: "Decide which chip (x86 / ARM / RISC-V) each workload belongs on, from real measured performance. Infra observability with genuine demand.",
+        link: "https://github.com/RUTUPARNk/Continuum",
+    },
+]

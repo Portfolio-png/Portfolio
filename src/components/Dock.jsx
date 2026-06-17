@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { BriefcaseBusiness, Wrench, Rocket, Landmark, Mail } from 'lucide-react'
+import { BriefcaseBusiness, Wrench, Rocket, GitPullRequest, Landmark, Mail } from 'lucide-react'
 import './Dock.css'
 
 // lucide dropped brand icons, so GitHub/LinkedIn are inline (Simple Icons paths)
@@ -19,6 +19,7 @@ const ITEMS = [
   { id: 'Experience', label: 'Experience', Icon: BriefcaseBusiness },
   { id: 'Technical Skills', label: 'Skills', Icon: Wrench },
   { id: 'Projects', label: 'Projects', Icon: Rocket },
+  { id: 'Open Source', label: 'Open Source', Icon: GitPullRequest },
   { id: 'Architecture', label: 'Architecture', Icon: Landmark },
   { type: 'sep' },
   { id: 'github', label: 'GitHub', Icon: GithubIcon, href: 'https://github.com/RUTUPARNk' },

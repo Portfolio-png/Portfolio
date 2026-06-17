@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import GlassPanel from './components/GlassPanel.jsx'
 import Dock from './components/Dock.jsx'
+import EdgePanel from './components/EdgePanel.jsx'
 import './App.css'
 
 export default function App() {
@@ -62,6 +63,8 @@ export default function App() {
       />
 
       <Dock visible={revealed} activeTab={activeTab} onSelect={handleSelect} />
+
+      <EdgePanel />
     </>
   )
 }
